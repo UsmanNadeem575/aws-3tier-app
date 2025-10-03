@@ -8,7 +8,7 @@ if defined _OLD_CODEPAGE (
     "%SystemRoot%\System32\chcp.com" 65001 > nul
 )
 
-set VIRTUAL_ENV=C:\Users\Hamza Nadeem\Downloads\backend\venv
+set VIRTUAL_ENV=D:\aws-3tier-app\backend\venv
 
 if not defined PROMPT set PROMPT=$P$G
 

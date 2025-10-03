@@ -69,24 +69,27 @@ backend/ # Flask backend project
 1. Clone this repository and navigate to the backend folder:
 
 ```bash
-git clone https://github.com/your-username/your-repo.git
+git clone https://github.com/UsmanNadeem575/aws-3tier-app.git
 cd your-repo/backend
 ```
 2. Create a Python virtual environment and activate it:
 
-```bash 
-# Windows
-venv\Scripts\activate
-# Linux/Mac
-source venv/bin/activate
-```
-3. Install the required dependencies using:
+# 3️⃣ Create a virtual environment (venv)
+python -m venv venv
 
-```bash
-    pip install -r requirements.txt
-```
+# 4️⃣ Activate the virtual environment
+source venv/Scripts/activate
+# You should see (venv) at the beginning of the prompt
 
----
+# 5️⃣ Upgrade pip (optional but recommended)
+python -m pip install --upgrade pip
+
+# 6️⃣ Install dependencies from requirements.txt
+pip install -r requirements.txt
+
+# 7️⃣ Run the Flask backend
+python app.py
+
 
 ## Step 3: Setup Frontend (React)
 
@@ -118,7 +121,7 @@ python app.py
 
 # Step 4: Deploy Backend on Elastic Beanstalk
 
-1) Create a zip file containing app.py and requirements.txt
+1) Create a zip file containing app.py and requirements.txt and Procfile
 2) Go to AWS Elastic Beanstalk → Create Application
 3) Configure Environment, Service, Networking → Default options
 4) Configure EC2 Security Group → Add HTTP (port 80) inbound rule

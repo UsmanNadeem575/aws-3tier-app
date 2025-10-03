@@ -57,5 +57,10 @@ def delete_entry(entry_id):
     else:
         return jsonify({'error': 'Entry not found'}), 404
 
-# ✅ For Elastic Beanstalk
+
+# For locally 
+# if __name__ == '__main__':
+#     app.run(debug=True, host='0.0.0.0', port=5000)
+    
+# For Elastic Beanstalk
 application = app

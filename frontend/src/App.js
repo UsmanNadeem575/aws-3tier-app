@@ -18,6 +18,7 @@ function App() {
     }, 3000);
   };
 
+  // For EBS 
   const API_BASE = "http://flask-backend-env.eba-j9yt7vmy.ap-southeast-1.elasticbeanstalk.com";
 
   const handleAdd = async () => {
@@ -30,6 +31,7 @@ function App() {
 
     // Add Entry Api
     try {
+    // const res = await axios.post(`http://127.0.0.1:5000/add`, { text });
       const res = await axios.post(`${API_BASE}/add`, { text });
       showToast(res.data.message || "Entry added!", "success");
       setText("");
@@ -45,6 +47,7 @@ function App() {
   const handleRetrieve = async () => {
     setLoadingRetrieve(true);
     try {
+      // const res = await axios.get(`http://127.0.0.1:5000/list`);
       const res = await axios.get(`${API_BASE}/list`);
       setEntries(res.data);
       showToast("Entries retrieved successfully", "info");
@@ -60,6 +63,10 @@ function App() {
   const handleDelete = async (id) => {
     setLoadingDeleteId(id);
     try {
+      // For locally 
+      // await axios.delete(`http://127.0.0.1:5000/delete/${id}`);
+      
+      // For EBS 
       await axios.delete(`${API_BASE}/delete/${id}`);
       setEntries((prev) => prev.filter((e) => e.id !== id));
       showToast("Entry deleted", "error");
